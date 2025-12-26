@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "MemoryFilm",
+    "slug": "memory-film",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icons/app-icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "memoryfilm",
+    "splash": {
+      "image": "./src/assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF5F5"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.memoryfilm.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "お子さまの思い出写真・動画を選択するために使用します",
+        "NSPhotoLibraryAddUsageDescription": "作成した動画を保存するために使用します",
+        "NSCameraUsageDescription": "新しい思い出を撮影するために使用します",
+        "NSMicrophoneUsageDescription": "動画に音声を追加するために使用します"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/icons/adaptive-icon.png",
+        "backgroundColor": "#FFF5F5"
+      },
+      "package": "com.memoryfilm.app",
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./src/assets/icons/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "お子さまの思い出写真・動画を選択するために使用します"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "お子さまの思い出を管理するために使用します",
+          "savePhotosPermission": "作成した動画を保存するために使用します"
+        }
+      ]
+    ],
+    "locales": {
+      "ja": "./src/i18n/ja.json"
+    }
+  }
+}
